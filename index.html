@@ -3,10 +3,57 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--p:#087f8c;--d:#12343b;--bg:#f3f7f8;--line:#e3eaed;--muted:#64748b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#193238;font-family:system-ui,"Noto Sans Bengali",sans-serif}button,input,select,textarea{font:inherit}button{border:0;border-radius:9px;padding:10px 14px;background:var(--p);color:white;font-weight:600;cursor:pointer}button.secondary{background:#e7f1f2;color:#14515a}button.danger{background:#fff0ee;color:#b42318}input,select,textarea{width:100%;padding:10px;border:1px solid #ccd8dc;border-radius:8px;background:white}label{display:block;font-size:13px;font-weight:650;margin:10px 0 5px}header{background:var(--d);color:white;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}header h1{font-size:21px;margin:0}header small{color:#c7e2e5}.wrap{max-width:1250px;margin:auto;padding:18px}.login{max-width:420px;margin:8vh auto;background:white;padding:24px;border-radius:16px}.hint{font-size:13px;color:var(--muted);line-height:1.6}nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}nav button{background:white;color:#31535a;border:1px solid var(--line)}nav button.active{background:var(--p);color:white}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}.card,.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:16px}.card span{color:var(--muted);font-size:13px}.card strong{display:block;font-size:27px;margin-top:5px}.panel{margin:12px 0}.panel h2{font-size:18px;margin:0 0 12px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}.toolbar input{max-width:300px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:680px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:14px}th{background:#f6fafb;color:#466168}.actions{display:flex;gap:6px}.actions button{padding:7px 10px;font-size:12px}.hidden{display:none!important}.status{padding:10px 12px;border-radius:8px;background:#eef7f7;color:#15535b;margin:10px 0;font-size:14px}.error{background:#fff0ee;color:#a52b20}.empty{text-align:center;color:var(--muted);padding:20px}.reportgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(max-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:12px}.formgrid,.reportgrid{grid-template-columns:1fr}}
-</style></head><body>
-<header><div><h1>সেবা হাসপাতাল</h1><small>Hospital Management System</small></div><button id="logout" class="secondary hidden">Logout</button></header>
+.head-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.menu-toggle {
+  background: #e7f1f2;
+  color: #14515a;
+  font-size: 24px;
+  padding: 9px 15px;
+}
+
+#nav.menu-panel {
+  display: none;
+  background: white;
+  border: 1px solid #e3eaed;
+  border-radius: 13px;
+  padding: 12px;
+  box-shadow: 0 5px 20px #00000010;
+}
+
+#nav.menu-panel.open {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+#nav.menu-panel button {
+  width: 100%;
+  text-align: left;
+  padding: 13px;
+}
+
+#nav.menu-panel button.active {
+  background: #087f8c;
+  color: white;
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   }</style></head><body>
+<header>
+  <div>
+    <h1>সেবা হাসপাতাল</h1>
+    <small>Hospital Management System</small>
+  </div>
+
+  <div class="head-actions">
+    <button id="menuToggle" class="menu-toggle">☰</button>
+    <button id="logout" class="secondary hidden">Logout</button>
+  </div>
+</header>
 <section id="login" class="login"><h2>অ্যাডমিন লগইন</h2><p class="hint">Supabase Authentication-এ আগে তৈরি করা Email ও Password দিয়ে প্রবেশ করো।</p><label>ইমেইল</label><input id="email" type="email"><label>পাসওয়ার্ড</label><input id="password" type="password"><button id="loginBtn" style="width:100%;margin-top:15px">লগইন</button><div id="loginMsg" class="status hidden"></div></section>
-<main id="app" class="wrap hidden"><div id="msg" class="status hidden"></div><nav id="nav">
+<main id="app" class="wrap hidden"><div id="msg" class="status hidden"></div><nav id="nav" class="menu-panel">
 <button data-p="dashboard" class="active">Dashboard</button><button data-p="patients">Patients</button><button data-p="doctors">Doctors</button><button data-p="appointments">Appointments</button><button data-p="beds">Beds</button><button data-p="prescriptions">Prescription</button><button data-p="laboratory_tests">Laboratory</button><button data-p="medicines">Pharmacy</button><button data-p="admissions">Admission & Discharge</button><button data-p="bills">Bills</button><button data-p="reports">Accounts & Reports</button><button data-p="departments">Departments</button><button data-p="staff">Staff</button><button data-p="ambulances">Ambulance</button><button data-p="emergencies">Emergency</button><button data-p="app_users">User Management</button></nav>
 <section id="dashboard"><h2>ড্যাশবোর্ড</h2><div class="cards" id="stats"></div><div class="panel"><h2>সিস্টেম তথ্য</h2><p class="hint">তথ্য Supabase Database-এ সংরক্ষিত হয়। এই সংস্করণটি শিক্ষামূলক ডেমো; বাস্তব রোগীর তথ্য ব্যবহার কোরো না।</p></div></section>
 <section id="data" class="hidden"><div class="panel"><h2 id="formTitle">নতুন তথ্য যোগ করো</h2><form id="frm"><div id="fields" class="formgrid"></div><button style="margin-top:14px">সংরক্ষণ করো</button> <button type="button" id="cancel" class="secondary hidden">Edit বাতিল</button></form></div><div class="panel"><div class="toolbar"><h2 id="listTitle">তালিকা</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="search" placeholder="খুঁজুন..."><button id="csv" class="secondary">CSV Download</button></div></div><div class="tablewrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div></div></section>
@@ -33,6 +80,21 @@ emergencies:["ইমার্জেন্সি",[f("patient_name","রোগী
 app_users:["ইউজার তালিকা",[f("full_name","নাম","text",true),f("email","ইমেইল","email",true),f("role","ভূমিকা","select",false,["Admin","Doctor","Reception","Nurse","Accountant","Lab"]),f("active","অবস্থা","select",false,["Active","Inactive"])],[c("id","ID"),c("full_name","নাম"),c("email","ইমেইল"),c("role","ভূমিকা"),c("active","অবস্থা")]]
 };
 let page="dashboard",editing=null,data={};
+  const menuToggle = document.getElementById("menuToggle");
+const menuPanel = document.getElementById("nav");
+
+menuToggle.onclick = () => {
+  menuPanel.classList.toggle("open");
+  menuToggle.textContent =
+    menuPanel.classList.contains("open") ? "✕" : "☰";
+};
+
+menuPanel.addEventListener("click", (e) => {
+  if (e.target.closest("[data-p]")) {
+    menuPanel.classList.remove("open");
+    menuToggle.textContent = "☰";
+  }
+});
 function notice(t,err=false){$("msg").textContent=t;$("msg").classList.remove("hidden","error");if(err)$("msg").classList.add("error")}
 function auth(user){$("login").classList.toggle("hidden",!!user);$("app").classList.toggle("hidden",!user);$("logout").classList.toggle("hidden",!user);if(user)loadAll()}
 async function signIn(){if(!db){$("loginMsg").textContent="Project URL ও Publishable Key বসাও।";$("loginMsg").classList.remove("hidden");return}let {data:d,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error){$("loginMsg").textContent=error.message;$("loginMsg").classList.remove("hidden");return}auth(d.user)}
