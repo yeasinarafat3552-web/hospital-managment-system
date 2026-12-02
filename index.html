@@ -1,113 +1,287 @@
-<!doctype html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>সেবা হাসপাতাল</title>
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>সেবা হাসপাতাল | Hospital Management</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--p:#087f8c;--d:#12343b;--bg:#f3f7f8;--line:#e3eaed;--muted:#64748b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#193238;font-family:system-ui,"Noto Sans Bengali",sans-serif}button,input,select,textarea{font:inherit}button{border:0;border-radius:9px;padding:10px 14px;background:var(--p);color:white;font-weight:600;cursor:pointer}button.secondary{background:#e7f1f2;color:#14515a}button.danger{background:#fff0ee;color:#b42318}input,select,textarea{width:100%;padding:10px;border:1px solid #ccd8dc;border-radius:8px;background:white}label{display:block;font-size:13px;font-weight:650;margin:10px 0 5px}header{background:var(--d);color:white;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}header h1{font-size:21px;margin:0}header small{color:#c7e2e5}.wrap{max-width:1250px;margin:auto;padding:18px}.login{max-width:420px;margin:8vh auto;background:white;padding:24px;border-radius:16px}.hint{font-size:13px;color:var(--muted);line-height:1.6}nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}nav button{background:white;color:#31535a;border:1px solid var(--line)}nav button.active{background:var(--p);color:white}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}.card,.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:16px}.card span{color:var(--muted);font-size:13px}.card strong{display:block;font-size:27px;margin-top:5px}.panel{margin:12px 0}.panel h2{font-size:18px;margin:0 0 12px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}.toolbar input{max-width:300px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:680px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:14px}th{background:#f6fafb;color:#466168}.actions{display:flex;gap:6px}.actions button{padding:7px 10px;font-size:12px}.hidden{display:none!important}.status{padding:10px 12px;border-radius:8px;background:#eef7f7;color:#15535b;margin:10px 0;font-size:14px}.error{background:#fff0ee;color:#a52b20}.empty{text-align:center;color:var(--muted);padding:20px}.reportgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(max-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:12px}.formgrid,.reportgrid{grid-template-columns:1fr}}
-.head-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
+:root{--primary:#087f8c;--dark:#12343b;--bg:#f3f7f8;--white:#fff;--muted:#64748b;--danger:#c0392b;--line:#e3eaed}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:var(--bg);color:#193238}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;background:var(--primary);color:white;font-weight:600}
+button.secondary{background:#e7f1f2;color:#14515a}button.danger{background:#fff0ee;color:#b42318}
+input,select,textarea{width:100%;padding:10px;border:1px solid #ccd8dc;border-radius:8px;background:white;color:#193238}
+label{display:block;font-size:13px;font-weight:650;margin:10px 0 5px}
+header{background:var(--dark);color:white;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header h1{font-size:21px;margin:0}header small{color:#c7e2e5}
+.wrap{max-width:1180px;margin:auto;padding:18px}
+.login{max-width:420px;margin:8vh auto;background:white;padding:24px;border-radius:16px;box-shadow:0 8px 30px #153c4514}
+.login h2{margin-top:0}.hint{font-size:13px;color:var(--muted);line-height:1.6}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+nav button{background:white;color:#31535a;border:1px solid var(--line)}nav button.active{background:var(--primary);color:white}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+.card,.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:16px}
+.card span{color:var(--muted);font-size:13px}.card strong{display:block;font-size:27px;margin-top:5px}
+.panel{margin:12px 0}.panel h2{font-size:18px;margin:0 0 12px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.toolbar input{max-width:300px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:650px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:14px}th{background:#f6fafb;color:#466168}
+.actions{display:flex;gap:6px}.actions button{padding:7px 10px;font-size:12px}
+.hidden{display:none!important}.status{padding:10px 12px;border-radius:8px;background:#eef7f7;color:#15535b;margin:10px 0;font-size:14px}
+.error{background:#fff0ee;color:#a52b20}.empty{padding:20px;color:var(--muted);text-align:center}
+@media(max-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:12px}header{padding:14px}.formgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div><h1>সেবা হাসপাতাল</h1><small>Hospital Management System</small></div><button id="logoutBtn" class="secondary hidden">Logout</button></header>
 
-.menu-toggle {
-  background: #e7f1f2;
-  color: #14515a;
-  font-size: 24px;
-  padding: 9px 15px;
-}
+<section id="loginView" class="login">
+<h2>অ্যাডমিন লগইন</h2>
+<p class="hint">Supabase Auth-এ আগে থেকে তৈরি করা ইমেইল ও পাসওয়ার্ড দিয়ে প্রবেশ করো। এই পেজে নতুন অ্যাকাউন্ট তৈরি করা যাবে না।</p>
+<label>ইমেইল</label><input id="email" type="email" autocomplete="username" placeholder="admin@example.com">
+<label>পাসওয়ার্ড</label><input id="password" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড">
+<button id="loginBtn" style="width:100%;margin-top:16px">লগইন</button>
+<div id="loginMsg" class="status hidden"></div>
+</section>
 
-#nav.menu-panel {
-  display: none;
-  background: white;
-  border: 1px solid #e3eaed;
-  border-radius: 13px;
-  padding: 12px;
-  box-shadow: 0 5px 20px #00000010;
-}
+<main id="appView" class="wrap hidden">
+<div id="message" class="status hidden"></div>
+<nav id="nav">
+<button data-page="dashboard" class="active">Dashboard</button>
+<button data-page="patients">Patients</button>
+<button data-page="doctors">Doctors</button>
+<button data-page="appointments">Appointments</button>
+<button data-page="bills">Bills</button>
+</nav>
+<section id="dashboardPage">
+<h2>ড্যাশবোর্ড</h2>
+<div class="cards">
+<div class="card"><span>মোট রোগী</span><strong id="countPatients">0</strong></div>
+<div class="card"><span>মোট ডাক্তার</span><strong id="countDoctors">0</strong></div>
+<div class="card"><span>মোট অ্যাপয়েন্টমেন্ট</span><strong id="countAppointments">0</strong></div>
+<div class="card"><span>মোট বিল</span><strong id="countBills">0</strong></div>
+</div>
+<div class="panel"><h2>তথ্য সংরক্ষণ</h2><p class="hint">তথ্য Supabase Database-এ সংরক্ষিত হয়। একই Supabase প্রজেক্টে লগইন করা অনুমোদিত ডিভাইসগুলো একই তথ্য দেখতে পাবে।</p></div>
+</section>
 
-#nav.menu-panel.open {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 8px;
-}
+<section id="dataPage" class="hidden">
+<div class="panel">
+<h2 id="pageTitle">তথ্য যোগ করো</h2>
+<form id="dataForm">
+<div id="formFields" class="formgrid"></div>
+<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+<button type="submit">সংরক্ষণ করো</button><button type="button" id="cancelEdit" class="secondary hidden">Edit বাতিল</button>
+</div>
+</form>
+</div>
+<div class="panel">
+<div class="toolbar"><h2 id="tableTitle">তালিকা</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="search" placeholder="খুঁজুন..."><button id="csvBtn" class="secondary">CSV Download</button></div></div>
+<div class="tablewrap"><table><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table></div>
+</div>
+</section>
+</main>
 
-#nav.menu-panel button {
-  width: 100%;
-  text-align: left;
-  padding: 13px;
-}
-
-#nav.menu-panel button.active {
-  background: #087f8c;
-  color: white;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   }</style></head><body>
-<header>
-  <div>
-    <h1>সেবা হাসপাতাল</h1>
-    <small>Hospital Management System</small>
-  </div>
-
-  <div class="head-actions">
-    <button id="menuToggle" class="menu-toggle">☰</button>
-    <button id="logout" class="secondary hidden">Logout</button>
-  </div>
-</header>
-<section id="login" class="login"><h2>অ্যাডমিন লগইন</h2><p class="hint">Supabase Authentication-এ আগে তৈরি করা Email ও Password দিয়ে প্রবেশ করো।</p><label>ইমেইল</label><input id="email" type="email"><label>পাসওয়ার্ড</label><input id="password" type="password"><button id="loginBtn" style="width:100%;margin-top:15px">লগইন</button><div id="loginMsg" class="status hidden"></div></section>
-<main id="app" class="wrap hidden"><div id="msg" class="status hidden"></div><nav id="nav" class="menu-panel">
-<button data-p="dashboard" class="active">Dashboard</button><button data-p="patients">Patients</button><button data-p="doctors">Doctors</button><button data-p="appointments">Appointments</button><button data-p="beds">Beds</button><button data-p="prescriptions">Prescription</button><button data-p="laboratory_tests">Laboratory</button><button data-p="medicines">Pharmacy</button><button data-p="admissions">Admission & Discharge</button><button data-p="bills">Bills</button><button data-p="reports">Accounts & Reports</button><button data-p="departments">Departments</button><button data-p="staff">Staff</button><button data-p="ambulances">Ambulance</button><button data-p="emergencies">Emergency</button><button data-p="app_users">User Management</button></nav>
-<section id="dashboard"><h2>ড্যাশবোর্ড</h2><div class="cards" id="stats"></div><div class="panel"><h2>সিস্টেম তথ্য</h2><p class="hint">তথ্য Supabase Database-এ সংরক্ষিত হয়। এই সংস্করণটি শিক্ষামূলক ডেমো; বাস্তব রোগীর তথ্য ব্যবহার কোরো না।</p></div></section>
-<section id="data" class="hidden"><div class="panel"><h2 id="formTitle">নতুন তথ্য যোগ করো</h2><form id="frm"><div id="fields" class="formgrid"></div><button style="margin-top:14px">সংরক্ষণ করো</button> <button type="button" id="cancel" class="secondary hidden">Edit বাতিল</button></form></div><div class="panel"><div class="toolbar"><h2 id="listTitle">তালিকা</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="search" placeholder="খুঁজুন..."><button id="csv" class="secondary">CSV Download</button></div></div><div class="tablewrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div></div></section>
-<section id="reports" class="hidden"><h2>Accounts & Reports</h2><div class="reportgrid" id="reportStats"></div><p class="hint">Bills টেবিলের মোট, পরিশোধিত ও বকেয়া হিসাব। এটি নিরীক্ষিত আর্থিক প্রতিবেদন নয়।</p></section></main>
 <script>
-const SUPABASE_URL="https://gthappqalwiugcrpqess.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iZN7dg4PWSn_Q_PJIR2mYA_tIVEv_GA";
-const $=x=>document.getElementById(x),missing=SUPABASE_URL.includes("PASTE_")||SUPABASE_PUBLISHABLE_KEY.includes("PASTE_"),db=missing?null:supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-const f=(key,label,type="text",required=false,options=null)=>({key,label,type,required,options}),c=(key,label)=>({key,label});
-const D={
-patients:["রোগী",[f("name","রোগীর নাম","text",true),f("age","বয়স","number",true),f("gender","লিঙ্গ","select",false,["Male","Female","Other"]),f("phone","ফোন","tel"),f("address","ঠিকানা")],[c("id","ID"),c("name","নাম"),c("age","বয়স"),c("gender","লিঙ্গ"),c("phone","ফোন"),c("address","ঠিকানা")]],
-doctors:["ডাক্তার",[f("name","ডাক্তারের নাম","text",true),f("specialty","বিশেষজ্ঞতা"),f("phone","ফোন","tel"),f("fee","ফি","number")],[c("id","ID"),c("name","নাম"),c("specialty","বিশেষজ্ঞতা"),c("phone","ফোন"),c("fee","ফি")]],
-appointments:["অ্যাপয়েন্টমেন্ট",[f("patient_id","Patient ID","number",true),f("doctor_id","Doctor ID","number",true),f("date","তারিখ","date",true),f("time","সময়","time"),f("status","অবস্থা","select",false,["Scheduled","Completed","Cancelled"])],[c("id","ID"),c("patient_id","Patient ID"),c("doctor_id","Doctor ID"),c("date","তারিখ"),c("time","সময়"),c("status","অবস্থা")]],
-beds:["বেড",[f("bed_number","বেড নম্বর","text",true),f("ward","ওয়ার্ড"),f("bed_type","ধরন","select",false,["General","Cabin","ICU","CCU"]),f("status","অবস্থা","select",false,["Available","Occupied","Maintenance"]),f("notes","মন্তব্য")],[c("id","ID"),c("bed_number","বেড নম্বর"),c("ward","ওয়ার্ড"),c("bed_type","ধরন"),c("status","অবস্থা")]],
-prescriptions:["প্রেসক্রিপশন",[f("patient_id","Patient ID","number",true),f("doctor_id","Doctor ID","number"),f("prescription_date","তারিখ","date",true),f("diagnosis","রোগ নির্ণয়"),f("medicines","ওষুধ ও নির্দেশনা","textarea"),f("notes","মন্তব্য","textarea")],[c("id","ID"),c("patient_id","Patient ID"),c("doctor_id","Doctor ID"),c("prescription_date","তারিখ"),c("diagnosis","রোগ নির্ণয়"),c("medicines","ওষুধ")]],
-laboratory_tests:["ল্যাবরেটরি",[f("patient_id","Patient ID","number",true),f("test_name","টেস্টের নাম","text",true),f("requested_by","ডাক্তারের নাম"),f("test_date","তারিখ","date"),f("status","অবস্থা","select",false,["Requested","In Progress","Completed","Cancelled"]),f("result","রিপোর্ট","textarea"),f("amount","টেস্ট ফি","number")],[c("id","ID"),c("patient_id","Patient ID"),c("test_name","টেস্ট"),c("test_date","তারিখ"),c("status","অবস্থা"),c("amount","ফি")]],
-medicines:["ফার্মেসি",[f("name","ওষুধের নাম","text",true),f("category","ক্যাটাগরি"),f("stock","স্টক","number"),f("unit_price","একক মূল্য","number"),f("expiry_date","মেয়াদ শেষ","date"),f("supplier","সরবরাহকারী")],[c("id","ID"),c("name","ওষুধ"),c("category","ক্যাটাগরি"),c("stock","স্টক"),c("unit_price","একক মূল্য"),c("expiry_date","মেয়াদ")]],
-admissions:["ভর্তি ও ছাড়পত্র",[f("patient_id","Patient ID","number",true),f("bed_id","Bed ID","number"),f("admission_date","ভর্তির তারিখ","date",true),f("discharge_date","ছাড়পত্রের তারিখ","date"),f("reason","কারণ","textarea"),f("status","অবস্থা","select",false,["Admitted","Discharged"])],[c("id","ID"),c("patient_id","Patient ID"),c("bed_id","Bed ID"),c("admission_date","ভর্তির তারিখ"),c("discharge_date","ছাড়পত্র"),c("status","অবস্থা")]],
-bills:["বিল",[f("patient_id","Patient ID","number",true),f("description","বিবরণ"),f("amount","পরিমাণ","number",true),f("date","তারিখ","date"),f("paid","পেমেন্ট","select",false,["Unpaid","Paid"])],[c("id","ID"),c("patient_id","Patient ID"),c("description","বিবরণ"),c("amount","পরিমাণ"),c("date","তারিখ"),c("paid","পেমেন্ট")]],
-departments:["বিভাগ",[f("name","বিভাগের নাম","text",true),f("head_name","বিভাগীয় প্রধান"),f("phone","ফোন","tel"),f("description","বিবরণ","textarea")],[c("id","ID"),c("name","বিভাগ"),c("head_name","প্রধান"),c("phone","ফোন"),c("description","বিবরণ")]],
-staff:["স্টাফ",[f("name","নাম","text",true),f("designation","পদবি"),f("department","বিভাগ"),f("phone","ফোন","tel"),f("email","ইমেইল","email"),f("status","অবস্থা","select",false,["Active","Inactive"])],[c("id","ID"),c("name","নাম"),c("designation","পদবি"),c("department","বিভাগ"),c("phone","ফোন"),c("status","অবস্থা")]],
-ambulances:["অ্যাম্বুলেন্স",[f("vehicle_number","গাড়ির নম্বর","text",true),f("driver_name","চালকের নাম"),f("driver_phone","চালকের ফোন","tel"),f("status","অবস্থা","select",false,["Available","On Trip","Maintenance"]),f("notes","মন্তব্য")],[c("id","ID"),c("vehicle_number","গাড়ির নম্বর"),c("driver_name","চালক"),c("driver_phone","ফোন"),c("status","অবস্থা")]],
-emergencies:["ইমার্জেন্সি",[f("patient_name","রোগীর নাম","text",true),f("contact_phone","যোগাযোগ নম্বর","tel"),f("arrival_time","আসার সময়","datetime-local"),f("priority","অগ্রাধিকার","select",false,["Routine","Urgent","Critical"]),f("assigned_doctor","দায়িত্বপ্রাপ্ত ডাক্তার"),f("status","অবস্থা","select",false,["Open","Under Care","Closed"]),f("notes","নোট","textarea")],[c("id","ID"),c("patient_name","রোগী"),c("contact_phone","ফোন"),c("arrival_time","আসার সময়"),c("priority","অগ্রাধিকার"),c("status","অবস্থা")]],
-app_users:["ইউজার তালিকা",[f("full_name","নাম","text",true),f("email","ইমেইল","email",true),f("role","ভূমিকা","select",false,["Admin","Doctor","Reception","Nurse","Accountant","Lab"]),f("active","অবস্থা","select",false,["Active","Inactive"])],[c("id","ID"),c("full_name","নাম"),c("email","ইমেইল"),c("role","ভূমিকা"),c("active","অবস্থা")]]
-};
-let page="dashboard",editing=null,data={};
-  const menuToggle = document.getElementById("menuToggle");
-const menuPanel = document.getElementById("nav");
+/*
+  IMPORTANT:
+  1) নিচের দুটি মানে নিজের Supabase Project URL ও Publishable Key বসাও।
+  2) Secret/service_role key কখনো এখানে বসাবে না।
+*/
+const SUPABASE_URL = "PASTE_YOUR_PROJECT_URL_HERE";
+const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
 
-menuToggle.onclick = () => {
-  menuPanel.classList.toggle("open");
-  menuToggle.textContent =
-    menuPanel.classList.contains("open") ? "✕" : "☰";
+const $ = (id) => document.getElementById(id);
+const loginView = $("loginView"), appView = $("appView");
+let client = null, currentPage = "dashboard", rows = {}, editingId = null;
+
+const configMissing = SUPABASE_URL.includes("PASTE_") || SUPABASE_PUBLISHABLE_KEY.includes("PASTE_");
+if (!configMissing) {
+  client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+} else {
+  $("loginMsg").textContent = "প্রথমে কোডের SUPABASE_URL ও SUPABASE_PUBLISHABLE_KEY জায়গায় নিজের তথ্য বসাও।";
+  $("loginMsg").classList.remove("hidden","error");
+}
+
+const definitions = {
+ patients:{
+  title:"রোগী", table:"patients",
+  fields:[
+   {key:"name",label:"রোগীর নাম",type:"text",required:true},
+   {key:"age",label:"বয়স",type:"number",required:true},
+   {key:"gender",label:"লিঙ্গ",type:"select",options:["Male","Female","Other"]},
+   {key:"phone",label:"ফোন",type:"tel"},
+   {key:"address",label:"ঠিকানা",type:"text"}
+  ],
+  columns:[["id","ID"],["name","নাম"],["age","বয়স"],["gender","লিঙ্গ"],["phone","ফোন"],["address","ঠিকানা"]]
+ },
+ doctors:{
+  title:"ডাক্তার",table:"doctors",
+  fields:[
+   {key:"name",label:"ডাক্তারের নাম",type:"text",required:true},
+   {key:"specialty",label:"বিশেষজ্ঞতা",type:"text"},
+   {key:"phone",label:"ফোন",type:"tel"},
+   {key:"fee",label:"ফি",type:"number"}
+  ],
+  columns:[["id","ID"],["name","নাম"],["specialty","বিশেষজ্ঞতা"],["phone","ফোন"],["fee","ফি"]]
+ },
+ appointments:{
+  title:"অ্যাপয়েন্টমেন্ট",table:"appointments",
+  fields:[
+   {key:"patient_id",label:"Patient ID",type:"number",required:true},
+   {key:"doctor_id",label:"Doctor ID",type:"number",required:true},
+   {key:"date",label:"তারিখ",type:"date",required:true},
+   {key:"time",label:"সময়",type:"time"},
+   {key:"status",label:"অবস্থা",type:"select",options:["Scheduled","Completed","Cancelled"]}
+  ],
+  columns:[["id","ID"],["patient_id","Patient ID"],["doctor_id","Doctor ID"],["date","তারিখ"],["time","সময়"],["status","অবস্থা"]]
+ },
+ bills:{
+  title:"বিল",table:"bills",
+  fields:[
+   {key:"patient_id",label:"Patient ID",type:"number",required:true},
+   {key:"description",label:"বিবরণ",type:"text"},
+   {key:"amount",label:"টাকার পরিমাণ",type:"number",required:true},
+   {key:"date",label:"তারিখ",type:"date"},
+   {key:"paid",label:"পেমেন্ট",type:"select",options:["Unpaid","Paid"]}
+  ],
+  columns:[["id","ID"],["patient_id","Patient ID"],["description","বিবরণ"],["amount","পরিমাণ"],["date","তারিখ"],["paid","পেমেন্ট"]]
+ }
 };
 
-menuPanel.addEventListener("click", (e) => {
-  if (e.target.closest("[data-p]")) {
-    menuPanel.classList.remove("open");
-    menuToggle.textContent = "☰";
-  }
+function showMessage(message,isError=false){
+ const el=$("message"); el.textContent=message; el.classList.remove("hidden","error"); if(isError)el.classList.add("error");
+}
+function showLoginMessage(message,isError=false){
+ const el=$("loginMsg");el.textContent=message;el.classList.remove("hidden","error");if(isError)el.classList.add("error");
+}
+function setLoggedIn(user){
+ loginView.classList.toggle("hidden",!!user);appView.classList.toggle("hidden",!user);$("logoutBtn").classList.toggle("hidden",!user);
+ if(user){loadDashboard();}
+}
+async function signIn(){
+ if(!client){showLoginMessage("প্রথমে Project URL ও Publishable Key বসাও।",true);return;}
+ const email=$("email").value.trim(),password=$("password").value;
+ if(!email||!password){showLoginMessage("ইমেইল ও পাসওয়ার্ড লিখো।",true);return;}
+ $("loginBtn").disabled=true;
+ const {data,error}=await client.auth.signInWithPassword({email,password});
+ $("loginBtn").disabled=false;
+ if(error){showLoginMessage("লগইন হয়নি: "+error.message,true);return;}
+ showLoginMessage("লগইন সফল হয়েছে।");
+ setLoggedIn(data.user);
+}
+$("loginBtn").addEventListener("click",signIn);
+$("password").addEventListener("keydown",e=>{if(e.key==="Enter")signIn();});
+$("logoutBtn").addEventListener("click",async()=>{await client.auth.signOut();setLoggedIn(null);});
+
+async function fetchAll(){
+ const names=Object.keys(definitions);
+ for(const key of names){
+  const {data,error}=await client.from(definitions[key].table).select("*").order("id",{ascending:true});
+  if(error)throw error;
+  rows[key]=data||[];
+ }
+}
+async function loadDashboard(){
+ try{
+  await fetchAll();
+  $("countPatients").textContent=rows.patients.length;
+  $("countDoctors").textContent=rows.doctors.length;
+  $("countAppointments").textContent=rows.appointments.length;
+  $("countBills").textContent=rows.bills.length;
+  if(currentPage!=="dashboard")renderPage();
+ }catch(e){showMessage("Database থেকে তথ্য আনা যায়নি: "+e.message,true);}
+}
+$("nav").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-page]");if(!b)return;
+ currentPage=b.dataset.page;
+ document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("active",x===b));
+ $("dashboardPage").classList.toggle("hidden",currentPage!=="dashboard");
+ $("dataPage").classList.toggle("hidden",currentPage==="dashboard");
+ if(currentPage!=="dashboard")renderPage();
 });
-function notice(t,err=false){$("msg").textContent=t;$("msg").classList.remove("hidden","error");if(err)$("msg").classList.add("error")}
-function auth(user){$("login").classList.toggle("hidden",!!user);$("app").classList.toggle("hidden",!user);$("logout").classList.toggle("hidden",!user);if(user)loadAll()}
-async function signIn(){if(!db){$("loginMsg").textContent="Project URL ও Publishable Key বসাও।";$("loginMsg").classList.remove("hidden");return}let {data:d,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error){$("loginMsg").textContent=error.message;$("loginMsg").classList.remove("hidden");return}auth(d.user)}
-$("loginBtn").onclick=signIn;$("password").onkeydown=e=>{if(e.key==="Enter")signIn()};$("logout").onclick=async()=>{await db.auth.signOut();auth(null)};
-async function loadAll(){try{for(let k of Object.keys(D)){let {data:d,error}=await db.from(k).select("*").order("id");if(error)throw error;data[k]=d||[]}drawStats();if(page==="reports")drawReports();else if(page!=="dashboard")drawPage()}catch(e){notice("Database থেকে তথ্য আনা যায়নি: "+e.message,true)}}
-function drawStats(){let items=[["রোগী",data.patients?.length],["ডাক্তার",data.doctors?.length],["অ্যাপয়েন্টমেন্ট",data.appointments?.length],["বেড",data.beds?.length],["ভর্তি রোগী",(data.admissions||[]).filter(x=>x.status==="Admitted").length],["ল্যাব টেস্ট",data.laboratory_tests?.length],["ওষুধ",data.medicines?.length],["ইমার্জেন্সি",data.emergencies?.length]];$("stats").innerHTML=items.map(x=>`<div class="card"><span>${x[0]}</span><strong>${x[1]??0}</strong></div>`).join("")}
-$("nav").onclick=e=>{let b=e.target.closest("[data-p]");if(!b)return;page=b.dataset.p;document.querySelectorAll("[data-p]").forEach(x=>x.classList.toggle("active",x===b));$("dashboard").classList.toggle("hidden",page!=="dashboard");$("data").classList.toggle("hidden",page==="dashboard"||page==="reports");$("reports").classList.toggle("hidden",page!=="reports");if(page==="reports")drawReports();else if(page!=="dashboard")drawPage()};
-function drawReports(){let a=data.bills||[],total=a.reduce((s,x)=>s+Number(x.amount||0),0),paid=a.filter(x=>x.paid===true||x.paid==="Paid").reduce((s,x)=>s+Number(x.amount||0),0);$("reportStats").innerHTML=[["মোট বিল",total],["পরিশোধিত",paid],["বকেয়া",total-paid]].map(x=>`<div class="card"><span>${x[0]}</span><strong>${x[1].toLocaleString()} ৳</strong></div>`).join("")}
-function drawPage(){let [title,fields,cols]=D[page];$("formTitle").textContent=editing?"তথ্য Edit করো":"নতুন "+title+" যোগ করো";$("listTitle").textContent=title+" তালিকা";$("fields").innerHTML="";fields.forEach(f=>{let w=document.createElement("div"),l=document.createElement("label");l.textContent=f.label;w.append(l);let el;if(f.type==="select"){el=document.createElement("select");f.options.forEach(v=>{let o=document.createElement("option");o.value=v;o.textContent=v;el.append(o)})}else if(f.type==="textarea"){el=document.createElement("textarea");el.rows=3}else{el=document.createElement("input");el.type=f.type}el.name=f.key;el.required=f.required;let r=editing&&data[page].find(x=>x.id===editing);if(r&&r[f.key]!=null)el.value=f.key==="paid"?(r[f.key]?"Paid":"Unpaid"):f.key==="active"?(r[f.key]?"Active":"Inactive"):String(r[f.key]).slice(0,16);else if(f.key==="status")el.value=f.options[0];else if(f.key==="paid")el.value="Unpaid";else if(f.key==="active")el.value="Active";w.append(el);$("fields").append(w)});drawTable()}
-function drawTable(){let [_,__,cols]=D[page],q=$("search").value.toLowerCase();$("thead").innerHTML="<tr>"+cols.map(c=>`<th>${c.label}</th>`).join("")+"<th>কাজ</th></tr>";let a=(data[page]||[]).filter(r=>JSON.stringify(r).toLowerCase().includes(q));$("tbody").innerHTML="";if(!a.length){$("tbody").innerHTML=`<tr><td class="empty" colspan="${cols.length+1}">কোনো তথ্য পাওয়া যায়নি</td></tr>`;return}a.forEach(r=>{let tr=document.createElement("tr");cols.forEach(c=>{let td=document.createElement("td"),v=r[c.key];if(["paid","active"].includes(c.key))v=v?"Yes":"No";td.textContent=v??"";tr.append(td)});let td=document.createElement("td"),edit=document.createElement("button"),del=document.createElement("button");edit.textContent="Edit";edit.className="secondary";edit.onclick=()=>{editing=r.id;drawPage();$("cancel").classList.remove("hidden")};del.textContent="Delete";del.className="danger";del.onclick=()=>removeRow(r.id);let box=document.createElement("div");box.className="actions";box.append(edit,del);td.append(box);tr.append(td);$("tbody").append(tr)})}
-function resetForm(){editing=null;$("frm").reset();$("cancel").classList.add("hidden");drawPage()}$("cancel").onclick=resetForm;
-$("frm").onsubmit=async e=>{e.preventDefault();let fields=D[page][1],payload={};fields.forEach(f=>{let v=e.target.elements[f.key].value;if(f.type==="number")v=v===""?null:Number(v);if(["paid","active"].includes(f.key))v=v==="Paid"||v==="Active";payload[f.key]=v===""?null:v});try{let query=editing?db.from(page).update(payload).eq("id",editing):db.from(page).insert(payload),{error}=await query;if(error)throw error;notice("তথ্য সংরক্ষণ হয়েছে।");resetForm();await loadAll()}catch(err){notice("সংরক্ষণ হয়নি: "+err.message,true)}};
-async function removeRow(id){if(!confirm("তথ্যটি Delete করতে চাও?"))return;try{let {error}=await db.from(page).delete().eq("id",id);if(error)throw error;notice("তথ্য Delete হয়েছে।");await loadAll()}catch(e){notice("Delete হয়নি: "+e.message,true)}}
-$("search").oninput=drawTable;$("csv").onclick=()=>{let cols=D[page][2],a=data[page]||[],s=[cols.map(c=>c.label).join(","),...a.map(r=>cols.map(c=>'"'+String(r[c.key]??"").replace(/"/g,'""')+'"').join(","))].join("\n"),blob=new Blob(["\uFEFF"+s],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),el=document.createElement("a");el.href=url;el.download=page+".csv";el.click();URL.revokeObjectURL(url)};
-if(db){db.auth.getSession().then(({data:d})=>auth(d.session?.user||null));db.auth.onAuthStateChange((_e,s)=>auth(s?.user||null))}else{$("loginMsg").textContent="আগে SUPABASE_URL ও SUPABASE_PUBLISHABLE_KEY বসাও।";$("loginMsg").classList.remove("hidden")}
-</script></body></html>
+function renderPage(){
+ const def=definitions[currentPage];if(!def)return;
+ $("pageTitle").textContent=editingId?"তথ্য Edit করো":"নতুন "+def.title+" যোগ করো";
+ $("tableTitle").textContent=def.title+" তালিকা";
+ renderForm();
+ renderTable();
+}
+function renderForm(record=null){
+ const def=definitions[currentPage];const holder=$("formFields");holder.innerHTML="";
+ def.fields.forEach(f=>{
+  const wrap=document.createElement("div"),label=document.createElement("label");
+  label.textContent=f.label;wrap.appendChild(label);
+  let input;
+  if(f.type==="select"){
+   input=document.createElement("select");
+   const opts=f.options;
+   opts.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;input.appendChild(o);});
+  }else{input=document.createElement("input");input.type=f.type;}
+  input.name=f.key;input.required=!!f.required;
+  if(record && record[f.key]!==null && record[f.key]!==undefined){
+   input.value=f.key==="paid"?(record.paid?"Paid":"Unpaid"):record[f.key];
+  }else if(f.key==="status")input.value="Scheduled";
+  if(f.key==="paid"&&!record)input.value="Unpaid";
+  wrap.appendChild(input);holder.appendChild(wrap);
+ });
+}
+function renderTable(){
+ const def=definitions[currentPage],query=$("search").value.trim().toLowerCase();
+ $("tableHead").innerHTML="<tr>"+def.columns.map(c=>"<th>"+c[1]+"</th>").join("")+"<th>কাজ</th></tr>";
+ const filtered=(rows[currentPage]||[]).filter(r=>JSON.stringify(r).toLowerCase().includes(query));
+ const body=$("tableBody");body.innerHTML="";
+ if(!filtered.length){body.innerHTML='<tr><td colspan="'+(def.columns.length+1)+'" class="empty">কোনো তথ্য পাওয়া যায়নি</td></tr>';return;}
+ filtered.forEach(r=>{
+  const tr=document.createElement("tr");
+  def.columns.forEach(([key])=>{const td=document.createElement("td");let v=r[key];if(key==="paid")v=v?"Paid":"Unpaid";td.textContent=v??"";tr.appendChild(td);});
+  const td=document.createElement("td"),actions=document.createElement("div");actions.className="actions";
+  const edit=document.createElement("button");edit.className="secondary";edit.textContent="Edit";edit.addEventListener("click",()=>startEdit(r));
+  const del=document.createElement("button");del.className="danger";del.textContent="Delete";del.addEventListener("click",()=>deleteRow(r.id));
+  actions.append(edit,del);td.appendChild(actions);tr.appendChild(td);body.appendChild(tr);
+ });
+}
+function startEdit(record){
+ editingId=record.id;$("pageTitle").textContent="তথ্য Edit করো";renderForm(record);$("cancelEdit").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});
+}
+function clearForm(){editingId=null;$("dataForm").reset();$("cancelEdit").classList.add("hidden");renderForm();$("pageTitle").textContent="নতুন "+definitions[currentPage].title+" যোগ করো";}
+$("cancelEdit").addEventListener("click",clearForm);
+$("dataForm").addEventListener("submit",async e=>{
+ e.preventDefault();const def=definitions[currentPage],payload={};
+ def.fields.forEach(f=>{
+  const el=$("dataForm").elements[f.key];let v=el.value;
+  if(f.type==="number")v=v===""?null:Number(v);
+  if(f.key==="paid")v=v==="Paid";
+  payload[f.key]=v===""?null:v;
+ });
+ try{
+  let result;
+  if(editingId!==null)result=await client.from(def.table).update(payload).eq("id",editingId);
+  else result=await client.from(def.table).insert(payload);
+  if(result.error)throw result.error;
+  showMessage(editingId!==null?"তথ্য Update হয়েছে।":"নতুন তথ্য সংরক্ষণ হয়েছে।");
+  clearForm();await loadDashboard();renderPage();
+ }catch(err){showMessage("সংরক্ষণ হয়নি: "+err.message,true);}
+});
+async function deleteRow(id){
+ if(!confirm("এই তথ্যটি Delete করতে চাও?"))return;
+ try{
+  const {error}=await client.from(definitions[currentPage].table).delete().eq("id",id);
+  if(error)throw error;
+  showMessage("তথ্য Delete হয়েছে।");await loadDashboard();renderPage();
+ }catch(e){showMessage("Delete হয়নি: "+e.message,true);}
+}
+$("search").addEventListener("input",renderTable);
+$("csvBtn").addEventListener("click",()=>{
+ const def=definitions[currentPage],data=rows[currentPage]||[];
+ const csv=[def.columns.map(c=>c[1]).join(","),...data.map(r=>def.columns.map(([k])=>'"'+String(k==="paid"?(r[k]?"Paid":"Unpaid"):(r[k]??"")).replace(/"/g,'""')+'"').join(","))].join("\n");
+ const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=currentPage+".csv";a.click();URL.revokeObjectURL(url);
+});
+if(client){
+ client.auth.getSession().then(({data})=>setLoggedIn(data.session?.user||null));
+ client.auth.onAuthStateChange((_event,session)=>setLoggedIn(session?.user||null));
+}
+</script>
+</body>
+</html>
